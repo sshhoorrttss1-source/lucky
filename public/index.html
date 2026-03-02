@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucky MVP</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 12px; }
+      .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+      button { padding: 8px 14px; cursor: pointer; }
+      input { padding: 8px; width: 90px; }
+      .muted { color: #666; }
+      .ok { color: #147d2e; }
+      .err { color: #b42318; }
+      pre { background: #f6f8fa; padding: 8px; border-radius: 8px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Lucky MVP (Telegram + VK)</h1>
+    <p class="muted">Демо первого рабочего варианта: бесплатно, 1 попытка в день, донат для расширенной статистики.</p>
+
+    <div class="card">
+      <h3>1) Идентификация пользователя (демо)</h3>
+      <label>Платформа:
+        <select id="platform">
+          <option value="telegram">telegram</option>
+          <option value="vk">vk</option>
+        </select>
+      </label>
+      <label> ID пользователя:
+        <input id="platformUserId" value="demo-user-1" />
+      </label>
+      <button id="loadToday">Обновить статус дня</button>
+      <p id="todayStatus" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h3>2) Угадать число (1–100)</h3>
+      <input id="guessInput" type="number" min="1" max="100" value="50" />
+      <button id="sendGuess">Отправить попытку</button>
+      <p id="guessMsg"></p>
+    </div>
+
+    <div class="card">
+      <h3>3) Базовая статистика</h3>
+      <button id="loadBasic">Показать базовую статистику</button>
+      <pre id="basicOut"></pre>
+    </div>
+
+    <div class="card">
+      <h3>4) Донат + расширенная статистика</h3>
+      <input id="donateAmount" type="number" min="1" value="100" />
+      <button id="donateBtn">Сделать донат (демо)</button>
+      <button id="loadExtended">Показать расширенную статистику</button>
+      <p id="donateMsg"></p>
+      <pre id="extendedOut"></pre>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
